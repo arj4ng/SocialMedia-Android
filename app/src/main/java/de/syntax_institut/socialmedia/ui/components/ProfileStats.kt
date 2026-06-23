@@ -25,9 +25,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -56,34 +56,29 @@ fun ProfileStats(
     followingCount: String,
     modifier: Modifier = Modifier
 ) {
-    Surface(
-        modifier = modifier,
-        shape = RoundedCornerShape(24.dp),
-        tonalElevation = 4.dp,
-        color = MaterialTheme.colorScheme.surfaceContainerLow
+    Row(
+        modifier = modifier
+            .fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 14.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            ProfileStatItem(
-                valueText = postCount,
-                labelText = "Posts"
-            )
+        ProfileStatItem(
+            valueText = postCount,
+            labelText = "Posts",
+            modifier = Modifier.widthIn(min = 92.dp)
+        )
 
-            ProfileStatItem(
-                valueText = followerCount,
-                labelText = "Follower"
-            )
+        ProfileStatItem(
+            valueText = followerCount,
+            labelText = "Follower",
+            modifier = Modifier.widthIn(min = 120.dp)
+        )
 
-            ProfileStatItem(
-                valueText = followingCount,
-                labelText = "Folge ich"
-            )
-        }
+        ProfileStatItem(
+            valueText = followingCount,
+            labelText = "Following",
+            modifier = Modifier.widthIn(min = 92.dp)
+        )
     }
 }
 
@@ -103,16 +98,16 @@ private fun ProfileStatItem(
 ) {
     Column(
         modifier = modifier
-            .background(
+                        .background(
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 shape = RoundedCornerShape(18.dp)
             )
-            .padding(horizontal = 18.dp, vertical = 12.dp),
+            .padding(horizontal = 12.dp, vertical = 14.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
             text = valueText,
-            style = MaterialTheme.typography.titleLarge,
+            style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.ExtraBold,
             color = MaterialTheme.colorScheme.onSurface
         )
@@ -120,7 +115,7 @@ private fun ProfileStatItem(
         Text(
             text = labelText,
             modifier = Modifier.padding(top = 4.dp),
-            style = MaterialTheme.typography.labelLarge,
+            style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center
         )
