@@ -30,17 +30,22 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import de.syntax_institut.socialmedia.ui.components.HomeHeader
 import de.syntax_institut.socialmedia.ui.screens.HomeScreen
+import de.syntax_institut.socialmedia.ui.screens.ProfileScreen
 import de.syntax_institut.socialmedia.ui.theme.SocialMediaTheme
 
-// TODO: ┏━ TASK #1.3 | #585
-// TODO: ┗━ Scaffold
+// TODO: ┏━ TASK #1.4 | #586
+// TODO: ┗━ Screen Wechsel
 
 /**
- * Startet App und zeigt Home Screen im klassischen Scaffold Layout.
+ * Startet App und wechselt per FAB zwischen Home und Profil Screen.
  *
  * @return `Unit`
  */
@@ -50,30 +55,39 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             SocialMediaTheme {
+                var showProfileScreen by rememberSaveable { mutableStateOf(false) }
+
                 Scaffold(
                     containerColor = MaterialTheme.colorScheme.background,
                     topBar = {
                         HomeHeader(
-                            appName = "Socially",
+                            appName = if (showProfileScreen) "Profil" else "Socially",
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                            leftActionText = "📷",
-                            rightActionText = "✉️"
+                            leftActionText = if (showProfileScreen) "👤" else "📷",
+                            rightActionText = if (showProfileScreen) "⋮" else "✉️"
                         )
                     },
                     floatingActionButton = {
-                        SocialFab()
+                        ScreenSwitchFab(
+                            showProfileScreen = showProfileScreen,
+                            onClick = { showProfileScreen = !showProfileScreen }
+                        )
                     }
                 ) { innerPadding ->
-                    HomeScreen(
-                        modifier = Modifier.padding(
-                            PaddingValues(
-                                start = 0.dp,
-                                top = innerPadding.calculateTopPadding(),
-                                end = 0.dp,
-                                bottom = innerPadding.calculateBottomPadding()
-                            )
+                    val screenModifier = Modifier.padding(
+                        PaddingValues(
+                            start = 0.dp,
+                            top = innerPadding.calculateTopPadding(),
+                            end = 0.dp,
+                            bottom = innerPadding.calculateBottomPadding()
                         )
                     )
+
+                    if (showProfileScreen) {
+                        ProfileScreen(modifier = screenModifier)
+                    } else {
+                        HomeScreen(modifier = screenModifier)
+                    }
                 }
             }
         }
@@ -81,20 +95,25 @@ class MainActivity : ComponentActivity() {
 }
 
 /**
- * Zeigt einfachen Action Button für neuen Post.
+ * Zeigt FAB für Wechsel zwischen Home und Profil.
  *
+ * @param showProfileScreen Definiert aktuell sichtbaren Screen.
+ * @param onClick Führt Screen Wechsel aus.
  * @return `Unit`
  */
 @Composable
-private fun SocialFab() {
+private fun ScreenSwitchFab(
+    showProfileScreen: Boolean,
+    onClick: () -> Unit
+) {
     FloatingActionButton(
-        onClick = {},
+        onClick = onClick,
         containerColor = MaterialTheme.colorScheme.primary,
         contentColor = MaterialTheme.colorScheme.onPrimary
     ) {
         Text(
-            text = "+",
-            style = MaterialTheme.typography.headlineSmall
+            text = if (showProfileScreen) "🏠" else "👤",
+            style = MaterialTheme.typography.titleLarge
         )
     }
 }

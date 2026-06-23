@@ -22,7 +22,6 @@ package de.syntax_institut.socialmedia.ui.screens
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,7 +34,6 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -49,7 +47,6 @@ import androidx.compose.ui.unit.dp
 import de.syntax_institut.socialmedia.R
 import de.syntax_institut.socialmedia.ui.components.CircleImage
 import de.syntax_institut.socialmedia.ui.components.ComponentPreviews
-import de.syntax_institut.socialmedia.ui.components.HomeHeader
 import de.syntax_institut.socialmedia.ui.components.ProfileStats
 import de.syntax_institut.socialmedia.ui.theme.SocialMediaTheme
 
@@ -75,123 +72,109 @@ fun ProfileScreen(
         ProfilePostItemData(R.drawable.arjang_profile, "Profil Post 6")
     )
 
-    Scaffold(
-        modifier = modifier.fillMaxSize(),
-        containerColor = MaterialTheme.colorScheme.background
-    ) { innerPadding ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            item {
-                HomeHeader(
-                    appName = "Profil",
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    leftActionText = "◀️",
-                    rightActionText = "⋮"
+    LazyColumn(
+        modifier = modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        item {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                CircleImage(
+                    imgResId = R.drawable.arjang_profile,
+                    size = 104.dp
                 )
-            }
 
-            item {
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 20.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    CircleImage(
-                        imgResId = R.drawable.arjang_profile,
-                        size = 104.dp
+                    Text(
+                        text = "Arjang Khademi",
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onBackground
                     )
 
+                    Text(
+                        text = "@arj4ng",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(28.dp),
+                    tonalElevation = 3.dp,
+                    color = MaterialTheme.colorScheme.surfaceContainerLow
+                ) {
                     Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 18.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        Text(
-                            text = "Arjang Khademi",
-                            style = MaterialTheme.typography.headlineSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onBackground
+                        ProfileStats(
+                            postCount = "128",
+                            followerCount = "12,4 Tsd.",
+                            followingCount = "532"
                         )
 
-                        Text(
-                            text = "@arj4ng",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                    }
-
-                    Surface(
-                        shape = RoundedCornerShape(28.dp),
-                        tonalElevation = 3.dp,
-                        color = MaterialTheme.colorScheme.surfaceContainerLow
-                    ) {
                         Column(
-                            modifier = Modifier.padding(horizontal = 18.dp, vertical = 18.dp),
-                            verticalArrangement = Arrangement.spacedBy(16.dp)
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            ProfileStats(
-                                postCount = "128",
-                                followerCount = "12,4 Tsd.",
-                                followingCount = "532"
+                            Text(
+                                text = "Über mich",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurface
                             )
 
-                            Column(
-                                verticalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                Text(
-                                    text = "Über mich",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-
-                                Text(
-                                    text = "UI, Mobile, Designsysteme und kleine Ideen für bessere Social Apps.",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
+                            Text(
+                                text = "UI, Mobile, Designsysteme und kleine Ideen für bessere Social Apps.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
                     }
                 }
             }
+        }
 
-            item {
-                Text(
-                    text = "Letzte Posts",
-                    modifier = Modifier.padding(horizontal = 20.dp),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-            }
+        item {
+            Text(
+                text = "Letzte Posts",
+                modifier = Modifier.padding(horizontal = 20.dp),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onBackground
+            )
+        }
 
-            item {
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(3),
-                    state = rememberLazyGridState(),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(376.dp)
-                        .padding(horizontal = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    userScrollEnabled = false
-                ) {
-                    items(postGrid) { post ->
-                        Image(
-                            painter = painterResource(id = post.imgResId),
-                            contentDescription = post.description,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(116.dp)
-                                .clip(RoundedCornerShape(22.dp))
-                        )
-                    }
+        item {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(3),
+                state = rememberLazyGridState(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(376.dp)
+                    .padding(horizontal = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                userScrollEnabled = false
+            ) {
+                items(postGrid) { post ->
+                    Image(
+                        painter = painterResource(id = post.imgResId),
+                        contentDescription = post.description,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(116.dp)
+                            .clip(RoundedCornerShape(22.dp))
+                    )
                 }
             }
         }
