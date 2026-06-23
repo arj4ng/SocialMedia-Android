@@ -15,7 +15,7 @@ package de.syntax_institut.socialmedia.ui.components
   ╚═════════════════════════════════════════ [ DEV TAG ] ══╝
 */
 
-// TODO: ╔══ [ SocialMedia ] ══╗
+// TODO: ╔══ [ SocialMedia ] ═════════╗
 // TODO: ║   ComponentPreviews.kt     ║
 // TODO: ╚════════════════════════════╝
 

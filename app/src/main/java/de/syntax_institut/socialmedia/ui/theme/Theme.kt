@@ -15,7 +15,7 @@ package de.syntax_institut.socialmedia.ui.theme
   ╚═════════════════════════════════════════ [ DEV TAG ] ══╝
 */
 
-// TODO: ╔══ [ SocialMedia ] ══╗
+// TODO: ╔══ [ SocialMedia ] ═════════╗
 // TODO: ║         Theme.kt           ║
 // TODO: ╚════════════════════════════╝
 
