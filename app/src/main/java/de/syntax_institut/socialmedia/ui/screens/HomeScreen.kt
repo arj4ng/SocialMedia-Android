@@ -19,20 +19,19 @@ package de.syntax_institut.socialmedia.ui.screens
 // TODO: ║       HomeScreen.kt        ║
 // TODO: ╚════════════════════════════╝
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import de.syntax_institut.socialmedia.R
 import de.syntax_institut.socialmedia.ui.components.ComponentPreviews
-import de.syntax_institut.socialmedia.ui.components.HomeHeader
 import de.syntax_institut.socialmedia.ui.components.PostItem
 import de.syntax_institut.socialmedia.ui.components.PostListItemData
 import de.syntax_institut.socialmedia.ui.components.StoryList
@@ -93,51 +92,40 @@ fun HomeScreen(
         )
     )
 
-    Scaffold(
-        modifier = modifier.fillMaxSize(),
-        containerColor = MaterialTheme.colorScheme.background
-    ) { innerPadding ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            item {
-                HomeHeader(
-                    appName = "Socially",
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-                )
-            }
+    LazyColumn(
+        modifier = modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        item {
+            StoryList(
+                stories = stories,
+                modifier = Modifier.padding(top = 8.dp)
+            )
+        }
 
-            item {
-                StoryList(
-                    stories = stories
-                )
-            }
+        item {
+            Text(
+                text = "Neu im Feed",
+                modifier = Modifier.padding(horizontal = 16.dp),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onBackground
+            )
+        }
 
-            item {
-                Text(
-                    text = "Neu im Feed",
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-            }
-
-            items(posts) { post ->
-                PostItem(
-                    profileImgResId = post.profileImgResId,
-                    postImgResId = post.postImgResId,
-                    userName = post.userName,
-                    postTime = post.postTime,
-                    captionText = post.captionText,
-                    likeCount = post.likeCount,
-                    commentCount = post.commentCount,
-                    shareCount = post.shareCount,
-                    modifier = Modifier.padding(horizontal = 16.dp)
-                )
-            }
+        items(posts) { post ->
+            PostItem(
+                profileImgResId = post.profileImgResId,
+                postImgResId = post.postImgResId,
+                userName = post.userName,
+                postTime = post.postTime,
+                captionText = post.captionText,
+                likeCount = post.likeCount,
+                commentCount = post.commentCount,
+                shareCount = post.shareCount,
+                modifier = Modifier.padding(horizontal = 16.dp)
+            )
         }
     }
 }
